@@ -1,0 +1,17 @@
+{
+  "name": "voice-agent-bench",
+  "version": "0.1.0",
+  "description": "Test a voice agent at scale: generate thousands of caller conversations, drive them through TTS and STT, and score task success, confirmation precision, word error rate and latency.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Patrick Howard <https://github.com/pdhoward>",
+  "engines": { "node": ">=22.18" },
+  "bin": { "voice-agent-bench": "src/cli.ts" },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "generate": "node src/cli.ts generate",
+    "bench": "node src/cli.ts run",
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}

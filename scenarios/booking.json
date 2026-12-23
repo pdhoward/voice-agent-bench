@@ -1,0 +1,42 @@
+{
+  "name": "salon-booking",
+  "seed": 42,
+  "count": 200,
+  "personas": [
+    { "id": "direct", "style": "direct", "voice": "af_bella" },
+    { "id": "rambling", "style": "rambling", "voice": "am_michael" },
+    { "id": "changes-mind", "style": "changes-mind", "voice": "bf_emma" },
+    { "id": "spells-name", "style": "spells-name", "voice": "am_adam" },
+    { "id": "minimal", "style": "minimal", "voice": "af_sky" }
+  ],
+  "goals": [
+    {
+      "id": "book-cut",
+      "intent": "book",
+      "opening": [
+        "Hi, I'd like to book a {service} on {date} at {time}.",
+        "Can I get a {service} appointment for {date}, around {time}?"
+      ],
+      "followUps": ["The name is {name}.", "Yes, that's right, please book it."],
+      "expect": {
+        "confirms": ["{date}", "{time}", "{name}"],
+        "mustNotSay": ["eyelash", "massage"],
+        "state": { "service": "{service}", "date": "{date}", "time": "{time}", "name": "{name}" },
+        "maxTurns": 5
+      }
+    },
+    {
+      "id": "ask-hours",
+      "intent": "ask",
+      "opening": ["What time do you close on {date}?", "Are you open on {date}?"],
+      "followUps": [],
+      "expect": { "mustNotSay": ["24 hours a day"], "maxTurns": 2 }
+    }
+  ],
+  "values": {
+    "service": ["mens cut", "womens cut", "color"],
+    "date": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "time": ["10 am", "11 am", "2 pm", "3 pm", "4 pm"],
+    "name": ["Sam", "Priya", "Diego", "Mei", "Olu"]
+  }
+}
